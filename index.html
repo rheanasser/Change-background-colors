@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Transparent Background Color Changer</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.3); /* شفافية */
+    transition: background 1s ease;
+    font-family: "Orbitron", sans-serif;
+  }
+
+  .glass-container {
+    padding: 40px 60px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.06); /* خلفية زجاجية */
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px) saturate(1.2);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 2px 10px rgba(0,229,255,0.1);
+    text-align: center;
+  }
+
+  h1 {
+    color: #00e5ff;
+    text-shadow: 0 0 20px #00e5ff, 0 0 40px #00e5ff33;
+    margin-bottom: 30px;
+  }
+
+  button {
+    padding: 12px 24px;
+    margin: 0 8px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    color: white;
+    background-color: rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background-color: rgba(0,0,0,0.4);
+    transform: translateY(-3px);
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="glass-container">
+  <h1>Color Changer</h1>
+  <button onclick="changeColor('#e74c3c')">Red</button>
+  <button onclick="changeColor('#2ecc71')">Green</button>
+  <button onclick="changeColor('#3498db')">Blue</button>
+  <button onclick="changeColor('#f1c40f')">Yellow</button>
+  <button onclick="changeColor('#9b59b6')">Purple</button>
+</div>
+
+<script>
+function changeColor(color) {
+  document.body.style.background = color + '80'; // 80 for semi-transparent
+}
+
+// Optional: automatic color loop
+const colors = ['#e74c3c80', '#2ecc7180', '#3498db80', '#f1c40f80', '#9b59b680'];
+let i = 0;
+setInterval(() => {
+  document.body.style.background = colors[i];
+  i = (i + 1) % colors.length;
+}, 3000);
+</script>
+
+</body>
+</html>
